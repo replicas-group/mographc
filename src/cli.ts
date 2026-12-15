@@ -50,6 +50,8 @@ Documentation: https://github.com/replicas-group/mographc/tree/main/docs
 `;
 
 const args = process.argv.slice(2);
+// Options that take a value. Every other `--option` is a boolean and never consumes the next argument.
+const VALUE_FLAGS = new Set(["--entry", "--config", "--frames"]);
 const flag = (name: string) => {
   const i = args.findIndex(
     (a) => a === `--${name}` || a.startsWith(`--${name}=`),
@@ -58,7 +60,9 @@ const flag = (name: string) => {
   const a = args[i];
   if (a.includes("=")) return a.split("=")[1];
   const next = args[i + 1];
-  return next && !next.startsWith("--") ? next : "true";
+  return VALUE_FLAGS.has(`--${name}`) && next && !next.startsWith("--")
+    ? next
+    : "true";
 };
 const positional = args.filter(
   (a, i) =>
@@ -67,7 +71,7 @@ const positional = args.filter(
       i > 0 &&
       args[i - 1].startsWith("--") &&
       !args[i - 1].includes("=") &&
-      ["--entry", "--config", "--frames"].includes(args[i - 1])
+      VALUE_FLAGS.has(args[i - 1])
     ),
 );
 const command = positional[0] ?? "help";

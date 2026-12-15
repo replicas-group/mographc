@@ -50,6 +50,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
     "check": "tsc && eslint src examples/brand-preset",
+    "test": "node --test test/",
     "prepare": "npm run build",
     "docs:rules": "npm run build && node scripts/rules-reference.mjs && prettier --write docs/rules.md",
     "format": "prettier --write .",
